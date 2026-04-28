@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7c6fff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ExpenseTracker">
+  <meta name="description" content="Scan receipts and track expenses offline">
+
+  <title>ExpenseTracker</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="/icon.svg" class="loading-logo" alt="">
+  <div class="spinner"></div>
+  <p class="loading-text">Loading database…</p>
+</div>
+
+<div id="app" hidden>
+  <header class="app-header">
+    <div class="app-logo">
+      <img src="/icon.svg" alt="">
+      ExpenseTracker
+    </div>
+  </header>
+
+  <div class="tab-panels">
+    <div id="tab-dashboard" class="tab-panel">
+      <div id="dash-content"></div>
+    </div>
+
+    <div id="tab-add" class="tab-panel" hidden>
+      <div id="add-content"></div>
+    </div>
+
+    <div id="tab-scan" class="tab-panel" hidden>
+      <div id="scan-content"></div>
+    </div>
+
+    <div id="tab-history" class="tab-panel" hidden>
+      <div id="history-content"></div>
+    </div>
+
+    <div id="tab-settings" class="tab-panel" hidden>
+      <div id="settings-content"></div>
+    </div>
+  </div>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="dashboard">
+      <span class="tab-icon">📊</span>
+      Dashboard
+    </button>
+    <button class="tab-btn" data-tab="add">
+      <span class="tab-icon">➕</span>
+      Add
+    </button>
+    <button class="tab-btn" data-tab="scan">
+      <span class="tab-icon">📷</span>
+      Scan
+    </button>
+    <button class="tab-btn" data-tab="history">
+      <span class="tab-icon">📋</span>
+      History
+    </button>
+    <button class="tab-btn" data-tab="settings">
+      <span class="tab-icon">⚙️</span>
+      Settings
+    </button>
+  </nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="/js/db.js"></script>
+<script src="/js/scanner.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
